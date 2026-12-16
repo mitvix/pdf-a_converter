@@ -5,16 +5,15 @@ Um aplicativo Rust com interface gráfica (GUI) que converte arquivos PDF em for
 
 Este é um conversor de PDF para PDF/A desenvolvido em Rust com interface gráfica, permitindo a conversão de documentos PDF para formatos PDF/A compatíveis com as normas ISO 19005. O aplicativo oferece suporte aos padrões PDF/A-1, PDF/A-2, PDF/A-3 e PDF/A-4.
 
-## Sobre as principais versões de PDF/A
+### Sobre as principais versões de PDF/A
 
-** PDF/A-1: base antiga (1b foco visual; 1a acessibilidade).
-** PDF/A-2: mais usado hoje; aceita transparência, camadas, JPEG 2000 e padrões modernos de assinatura (níveis a, b, u).
-** PDF/A-3: permite anexar outros arquivos (como XML ou CSV).
-** PDF/A-4: versão mais recente (base PDF 2.0, com foco em engenharia/arquivos incorporados).
+- PDF/A-1: base antiga (1b foco visual; 1a acessibilidade).
+- PDF/A-2: mais usado hoje; aceita transparência, camadas, JPEG 2000 e padrões modernos de assinatura (níveis a, b, u).
+- PDF/A-3: permite anexar outros arquivos (como XML ou CSV).
+- PDF/A-4: versão mais recente (base PDF 2.0, com foco em engenharia/arquivos incorporados).
 
-Recursos
+## Recursos
 
-Interface gráfica intuitiva usando GTK
 Seleção de arquivos PDF
 Suporte para conversão em múltiplos padrões PDF/A:
 PDF/A-1 (ISO 19005-1)
