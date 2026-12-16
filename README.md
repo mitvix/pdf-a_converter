@@ -1,126 +1,66 @@
-# Conversor PDF/A ISO 19005
-Um aplicativo Rust com interface gráfica (GUI) que converte arquivos PDF em formato PDF/A conforme padrão ISO 19005.
+# Rust PDF/A Converter (ISO 19005)
 
-## Sobre o Projeto
-
-Este é um conversor de PDF para PDF/A desenvolvido em Rust com interface gráfica, permitindo a conversão de documentos PDF para formatos PDF/A compatíveis com as normas ISO 19005. O aplicativo oferece suporte aos padrões PDF/A-1, PDF/A-2, PDF/A-3 e PDF/A-4.
-
-### Sobre as principais versões de PDF/A
-
-- PDF/A-1: base antiga (1b foco visual; 1a acessibilidade).
-- PDF/A-2: mais usado hoje; aceita transparência, camadas, JPEG 2000 e padrões modernos de assinatura (níveis a, b, u).
-- PDF/A-3: permite anexar outros arquivos (como XML ou CSV).
-- PDF/A-4: versão mais recente (base PDF 2.0, com foco em engenharia/arquivos incorporados).
+Um aplicativo simples com interface gráfica para converter arquivos PDF em formatos compatíveis com ISO 19005 PDF/A.
 
 ## Recursos
 
-Seleção de arquivos PDF
-Suporte para conversão em múltiplos padrões PDF/A:
-PDF/A-1 (ISO 19005-1)
-PDF/A-2 (ISO 19005-2)
-PDF/A-3 (ISO 19005-3)
-PDF/A-4 (ISO 19005-4)
-Conversão automática de documentos PDF para formato PDF/A
-Validação de conformidade com as normas ISO
-Requisitos
+- Converte PDFs padrão em versões PDF/A conforme:
+  - **PDF/A-1b** (ISO 19005-1) base antiga (1b foco visual; 1a acessibilidade).
+  - **PDF/A-2b** (ISO 19005-2) mais usado hoje; aceita transparência, camadas, JPEG 2000 e padrões modernos de assinatura (níveis a, b, u).
+  - **PDF/A-3b** (ISO 19005-3) permite anexar outros arquivos (como XML ou CSV).
+  - **PDF/A-4** (ISO 19005-4) versão mais recente (base PDF 2.0, com foco em engenharia/arquivos incorporados).
 
-Rust 1.70 ou superior
-GTK 0.17+
-Bibliotecas de sistema: libgtk-3-dev (Linux), MSVC (Windows)
-Instalação e Uso
+## Requisitos
 
-Compilação
+- Sistema operacional Windows ou Linux
+- Ferramenta Rust instalada (recomendado usar nightly para melhor performance)
 
-bash
+> Nota: Este aplicativo usa interface nativa Win32 no Windows e X11 no Linux, **sem dependências externas**. Foi projetado como uma solução zero-dependency.
 
+## Uso
 
-cargo build --release
-Execução
+### No Windows:
 
-bash
+1. Clique duas vezes no executável ou execute-o pelo terminal.
+2. Clique em "1. Selecionar Arquivo .PDF" para escolher o seu arquivo PDF de entrada.
+3. Selecione um dos padrões ISO 19005 (PDF/A-1b, PDF/A-2b, PDF/A-3b ou PDF/A-4).
+4. Clique em "3. Converter para PDF/A (ISO 19005)" para gerar o arquivo de saída.
 
+### No Linux:
 
-# Para compilar em release mode:
-cargo run --release
-# Ou executar o binário compilado:
-./target/release/pdf_a_converter
-Arquitetura do Código
+1. Execute o aplicativo a partir do terminal:
+   ```bash
+   ./rust-pdf-a-converter
+   ```
+2. A interface mostrará os arquivos PDF disponíveis no diretório atual.
+3. Clique em um nome de arquivo ou pressione "1. Carregar proximo arquivo .PDF" para selecionar um arquivo.
+4. Escolha o padrão ISO 19005 desejado pelos campos de seleção.
+5. Pressione "3. Converter para PDF/A (ISO 19005)" para iniciar a conversão.
 
-O aplicativo é construído com as seguintes características:
+## Compilação
 
-Interface Gráfica (GUI): Utiliza GTK para criar uma interface amigável
-Estruturas Tipadas​: Estrutura PdfAConfig para armazenar os padrões selecionados
-Controles de Seleção​: Checkboxs para escolha dos padrões PDF/A-1, PDF/A-2, PDF/A-3 e PDF/A-4
-Funções Completas​: Implementação completa com todas as funções necessárias
-Dependências
+Para compilar este aplicativo, você precisará ter o Rust https://rust-lang.org/ instalado:
 
-O projeto depende das seguintes bibliotecas:
+```bash
+rustc -o rust-pdf-a-converter src/main.rs
+```
 
-toml
+Para compilações no Windows:
+```bash
+cargo build --target x86_64-pc-windows-gnu
+```
 
+Para compilações no Linux (requer bibliotecas X11):
+```bash
+cargo build --target x86_64-unknown-linux-gnu
+```
 
-[dependencies]
-gtk = "0.17"
-glib = "0.17"
-gio = "0.17"
-cairo = "0.17"
-pango = "0.17"
-aspic = "0.1.0"  # Biblioteca para conversão PDF/A
-tokio = { version = "1.0", features = ["full"] }
-Compilação Multiplataforma
+## Licença
 
-O aplicativo foi desenvolvido para funcionar em:
+Este código é Software Livre está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
 
-Linux (PE): Compilado com GTK e bibliotecas padrão do sistema
-Windows (EXE): Executável compilado para Windows
-Como Usar
+## Suporte e Garantia
 
-Execute o aplicativo
-Selecione um arquivo PDF usando o seletor de arquivos
-Escolha os padrões PDF/A desejados (PDF/A-1, PDF/A-2, PDF/A-3 ou PDF/A-4)
-Clique em "Converter PDF" para iniciar a conversão
-O resultado será salvo como output.pdf
-Licença
+Nenhum, se encontrar erros, formas melhores de fazer algo ou bugs, fique a vontade para ajustar.
 
-Este projeto está licenciado sob a licença MIT - veja o arquivo LICENSE [blocked] para detalhes.
-
-Contribuições
-
-Fork do repositório
-Crie uma branch para sua feature (git checkout -b feature/AmazingFeature)
-Commit suas mudanças (git commit -am 'Add some AmazingFeature')
-Push para a branch (git push origin feature/AmazingFeature)
-Abra um Pull Request
-Autor
-
-Este projeto foi desenvolvido por [Seu Nome].
-
-⚠️ Aviso​: Esta implementação usa o crate aspic como base para conversão de PDF para PDF/A. Em produção, você deve garantir que todas as dependências estejam corretamente instaladas e configuradas no ambiente alvo.
-Dependências do Sistema
-
-Linux (Ubuntu/Debian):
-
-bash
-
-
-sudo apt install libgtk-3-dev libglib2.0-dev libcairo2-dev libpango1.0-dev
-Windows:
-
-O projeto pode ser compilado usando o MSVC ou MinGW, com as bibliotecas GTK instaladas.
-
-Nota de Compilação
-
-Para compilar em sistemas Linux e Windows:
-
-bash
-
-
-# Para Linux (compilação padrão):
-cargo build --release
-# Para Windows (usando cross-compilation):
-rustup target add x86_64-pc-windows-gnu
-cargo build --target=x86_64-pc-windows-gnu --release
-Aviso de Uso
-
-O aplicativo está em fase experimental. Em produção, recomenda-se testar a conversão com documentos reais para garantir conformidade completa com as normas ISO 19005.
 
