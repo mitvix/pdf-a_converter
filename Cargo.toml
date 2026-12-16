@@ -1,0 +1,15 @@
+[package]
+name = "pdfa_iso19005_compiler"
+version = "1.0.0"
+edition = "2021"
+description = "Conversor nativo PDF para PDF/A (ISO 19005-1/2/3/4) sem dependências externas."
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[dependencies]
+# Zero dependências externas (apenas std)
