@@ -2,6 +2,11 @@
 
 Um aplicativo simples com interface gráfica para converter arquivos PDF em formatos compatíveis com ISO 19005 PDF/A.
 
+## Interface nativa
+
+<img width="545" height="357" alt="image" src="https://github.com/user-attachments/assets/36e8dbe4-27d9-4d09-9c44-fd8b5314224c" />
+
+
 ## Recursos
 
 - Converte PDFs padrão em versões PDF/A conforme:
