@@ -5,6 +5,7 @@ Um aplicativo simples com interface gráfica para converter arquivos PDF em form
 ## Recursos
 
 - Converte PDFs padrão em versões PDF/A conforme:
+  
   - **PDF/A-1b** (ISO 19005-1) base antiga (1b foco visual; 1a acessibilidade).
   - **PDF/A-2b** (ISO 19005-2) mais usado hoje; aceita transparência, camadas, JPEG 2000 e padrões modernos de assinatura (níveis a, b, u).
   - **PDF/A-3b** (ISO 19005-3) permite anexar outros arquivos (como XML ou CSV).
@@ -57,10 +58,10 @@ cargo build --target x86_64-unknown-linux-gnu
 
 ## Licença
 
-Este código é Software Livre está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
+Este código é Software Livre e está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
 
 ## Suporte e Garantia
 
-Nenhum, se encontrar erros, formas melhores de fazer algo ou bugs, fique a vontade para ajustar.
+Nenhum, se encontrar erros, formas melhores de fazer algo ou bugs, fique a vontade para ajustar. Código revisado com Qwen3-Coder-30B-A3B-Instruct-Q2_K_L.
 
 
